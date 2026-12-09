@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ecoloop
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ECOLOOP_SECRET_KEY
+        generateValue: true
+      - key: ECOLOOP_DATA_DIR
+        value: /var/data
+      - key: DATABASE_PATH
+        value: /var/data/database.db
+      - key: COOKIE_SECURE
+        value: "1"
+    disk:
+      name: ecoloop-data
+      mountPath: /var/data
+      sizeGB: 1
